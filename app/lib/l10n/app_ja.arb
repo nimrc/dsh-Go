@@ -12235,6 +12235,7 @@
   "viewUiSummaryChecklist": "チェックリスト：{value}",
   "viewUiSummaryApp": "[ミニアプリ] {value}",
   "visitCalendarTitle": "訪れた日",
+  "visitCountSwitch": "訪れた日数",
   "visitStreakLabel": "連続来訪",
   "visitDaysUnit": "{count, plural, other{日}}",
   "visitThisMonth": "今月",

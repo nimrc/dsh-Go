@@ -32,6 +32,7 @@ class AppSettingsBackup {
   static const _kind = 'dsh-go-app-settings';
   static final _switches = <String, (bool Function(AppSettings), Future<bool> Function(SettingsController, bool))>{
     'chatSuggestions': ((s) => s.chatSuggestions, (c, v) => c.setChatSuggestions(v)),
+    'visitCount': ((s) => s.visitCount, (c, v) => c.setVisitCount(v)),
     'showMessageTimes': ((s) => s.showMessageTimes, (c, v) => c.setShowMessageTimes(v)),
     'hideReplyFork': ((s) => s.hideReplyFork, (c, v) => c.setHideReplyFork(v)),
     'hideReplyRegenerate': ((s) => s.hideReplyRegenerate, (c, v) => c.setHideReplyRegenerate(v)),

@@ -49,6 +49,7 @@ const _settings = AppSettings(
   assistantAvatarSize: 32,
   assistantStyle: ThemeAssistantStyle.card,
   chatSuggestions: false,
+  visitCount: true,
   showMessageTimes: true,
   holdEmptyFieldToTalk: false,
   sendVoiceOnRelease: true,

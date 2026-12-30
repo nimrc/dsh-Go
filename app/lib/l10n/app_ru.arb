@@ -12235,6 +12235,7 @@
   "viewUiSummaryChecklist": "Список: {value}",
   "viewUiSummaryApp": "[Мини-приложение] {value}",
   "visitCalendarTitle": "Дни визитов",
+  "visitCountSwitch": "Счётчик дней",
   "visitStreakLabel": "Подряд",
   "visitDaysUnit": "{count, plural, one{день} few{дня} many{дней} other{дня}}",
   "visitThisMonth": "За месяц",

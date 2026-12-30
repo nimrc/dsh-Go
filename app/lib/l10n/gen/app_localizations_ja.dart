@@ -40464,6 +40464,9 @@ class L10nJa extends L10n {
   String get visitCalendarTitle => '訪れた日';
 
   @override
+  String get visitCountSwitch => '訪れた日数';
+
+  @override
   String get visitStreakLabel => '連続来訪';
 
   @override

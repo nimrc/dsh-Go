@@ -73543,6 +73543,12 @@ abstract class L10n {
   /// **'来过的日子'**
   String get visitCalendarTitle;
 
+  /// No description provided for @visitCountSwitch.
+  ///
+  /// In zh, this message translates to:
+  /// **'来过天数'**
+  String get visitCountSwitch;
+
   /// No description provided for @visitStreakLabel.
   ///
   /// In zh, this message translates to:

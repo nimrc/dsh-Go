@@ -30,6 +30,7 @@ class AppSettings {
     this.sidebarBrowser = false,
     this.chooseShareChat = false,
     this.chatSuggestions = true,
+    this.visitCount = false,
     this.showMessageTimes = false,
     this.hardwareEnterSends = false,
     this.hideReplyFork = false,
@@ -97,6 +98,9 @@ class AppSettings {
 
   /// Show the fixed suggestion cards on the native chat's start page.
   final bool chatSuggestions;
+
+  /// The drawer's top line counts the days you have come by.
+  final bool visitCount;
   final bool showMessageTimes;
 
   /// Hardware Enter sends; Shift+Enter and the software keyboard still insert newlines.
@@ -192,6 +196,7 @@ class AppSettings {
     bool? sidebarBrowser,
     bool? chooseShareChat,
     bool? chatSuggestions,
+    bool? visitCount,
     bool? showMessageTimes,
     bool? hardwareEnterSends,
     bool? hideReplyFork,
@@ -235,6 +240,7 @@ class AppSettings {
     sidebarBrowser: sidebarBrowser ?? this.sidebarBrowser,
     chooseShareChat: chooseShareChat ?? this.chooseShareChat,
     chatSuggestions: chatSuggestions ?? this.chatSuggestions,
+    visitCount: visitCount ?? this.visitCount,
     showMessageTimes: showMessageTimes ?? this.showMessageTimes,
     hardwareEnterSends: hardwareEnterSends ?? this.hardwareEnterSends,
     hideReplyFork: hideReplyFork ?? this.hideReplyFork,
@@ -297,6 +303,7 @@ class SettingsController extends Notifier<AppSettings> {
   static const _sidebarBrowserKey = 'sidebar_browser';
   static const _chooseShareChatKey = 'choose_share_chat';
   static const _chatSuggestionsKey = 'chat_suggestions';
+  static const _visitCountKey = 'visit_count';
   static const _showMessageTimesKey = 'show_message_times';
   static const _holdEmptyFieldKey = 'hold_empty_field_to_talk';
   static const _sendVoiceOnReleaseKey = 'send_voice_on_release';
@@ -426,6 +433,7 @@ class SettingsController extends Notifier<AppSettings> {
       sidebarBrowser: prefs?.getBool(_sidebarBrowserKey) ?? false,
       chooseShareChat: prefs?.getBool(_chooseShareChatKey) ?? false,
       chatSuggestions: prefs?.getBool(_chatSuggestionsKey) ?? true,
+      visitCount: prefs?.getBool(_visitCountKey) ?? false,
       showMessageTimes: prefs?.getBool(_showMessageTimesKey) ?? false,
       startNewChat: prefs?.getBool(startNewChatKey) ?? false,
       queueDuringTurn: prefs?.getBool(_queueDuringTurnKey) ?? false,
@@ -804,6 +812,14 @@ class SettingsController extends Notifier<AppSettings> {
     state = state.copyWith(chatSuggestions: value);
     final prefs = await SharedPreferences.getInstance();
     return prefs.setBool(_chatSuggestionsKey, value);
+  }
+
+  Future<bool> setVisitCount(bool value) async {
+    await _loaded;
+    if (!ref.mounted) return false;
+    state = state.copyWith(visitCount: value);
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.setBool(_visitCountKey, value);
   }
 
   Future<void> setAutoStartLocal(bool value) async {

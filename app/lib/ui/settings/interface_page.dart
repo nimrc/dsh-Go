@@ -353,10 +353,10 @@ class InterfacePage extends ConsumerWidget {
               ),
             ],
           ),
-        if (!desktop)
-          SettingsSection(
-            title: l10n.shellChatList,
-            children: [
+        SettingsSection(
+          title: l10n.shellChatList,
+          children: [
+            if (!desktop) ...[
               SettingsSwitchTile(
                 key: const ValueKey('drawer-features-button'),
                 spot: Spots.drawerFeaturesButton,
@@ -371,7 +371,13 @@ class InterfacePage extends ConsumerWidget {
                 onChanged: (v) => unawaited(ref.read(quickPanelProvider.notifier).setSmallGroupIcons(v)),
               ),
             ],
-          ),
+            SettingsSwitchTile(
+              spot: Spots.visitCount,
+              value: settings.visitCount,
+              onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setVisitCount(v)),
+            ),
+          ],
+        ),
         SettingsSection(
           title: l10n.plugslotsSurfaceComposerActions,
           children: [

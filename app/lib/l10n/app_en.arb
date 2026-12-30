@@ -12235,6 +12235,7 @@
   "viewUiSummaryChecklist": "Checklist: {value}",
   "viewUiSummaryApp": "[Mini app] {value}",
   "visitCalendarTitle": "Days you came by",
+  "visitCountSwitch": "Day count",
   "visitStreakLabel": "In a row",
   "visitDaysUnit": "{count, plural, =1{day} other{days}}",
   "visitThisMonth": "This month",
