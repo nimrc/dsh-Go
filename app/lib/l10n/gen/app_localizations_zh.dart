@@ -40293,6 +40293,9 @@ class L10nZh extends L10n {
   String get visitCalendarTitle => '来过的日子';
 
   @override
+  String get visitCountSwitch => '来过天数';
+
+  @override
   String get visitStreakLabel => '连续来了';
 
   @override

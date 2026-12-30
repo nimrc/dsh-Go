@@ -1256,6 +1256,12 @@ abstract final class Spots {
     title: (l) => l.hubDrawerSmallGroupIcons,
     keywords: (l) => '${l.shellChatList} ${l.hubDrawerSmallGroupIconsHint}',
   );
+  static final visitCount = SettingSpot(
+    'visit-count',
+    page: SettingsPageId.interface,
+    title: (l) => l.visitCountSwitch,
+    keywords: (l) => '${l.shellChatList} ${l.visitCalendarTitle}',
+  );
   static final recentPluginCapsules = SettingSpot(
     'recent-plugin-capsules',
     page: SettingsPageId.interface,
@@ -1841,6 +1847,7 @@ final _rows = <SettingSpot>[
   Spots.quickPanel,
   Spots.drawerFeaturesButton,
   Spots.drawerSmallGroupIcons,
+  Spots.visitCount,
   Spots.recentPluginCapsules,
   Spots.equalWidthCapsules,
   Spots.tableTint,

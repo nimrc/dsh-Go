@@ -25138,6 +25138,7 @@
     }
   },
   "visitCalendarTitle": "来过的日子",
+  "visitCountSwitch": "来过天数",
   "visitStreakLabel": "连续来了",
   "visitDaysUnit": "{count, plural, other{天}}",
   "@visitDaysUnit": {

@@ -246,7 +246,7 @@ Choose **Import DeepSeek chats** in the workspace menu. Supported hosts accept a
 Swipe right on a chat to archive or delete it. Deletion requires confirmation. In a long chat, tap the up arrow to jump to your previous loaded message. Tap the arrow by the reasoning header to collapse it to one line while the reply is still streaming.
 
 - Choose a message result in **Search chats** to locate the excerpt returned by the host. The app loads earlier pages as needed. If the same text appears several times, it picks the latest match. A title-only result opens the chat as usual.
-- **Days you came by**: tap the active-day header at the top of the drawer to open the **Days you came by** monthly bubble calendar, the past-year conversation heatmap, and live GitHub Star count.
+- **Days you came by**: tap the header at the top of the drawer to open the **Days you came by** monthly bubble calendar, the past-year conversation heatmap, and live GitHub Star count. To show the day count in the header, turn on “Day count” in the Interface settings.
 - Single and batch actions: hold a chat for **Pin**, **Rename**, **Move to folder**, **Share**, **Select**, **Archive** and **Delete permanently**.
   - Hold a pinned chat and use the up or down arrow to move it within its section. This device remembers the order for each host, even if you unpin and pin the chat again.
   - **Archive**: stops an active turn; tap **Undo** within 4 seconds to restore it untouched (leaving the app archives immediately). Find archived chats in **Search chats** and tap **Restore and open**.

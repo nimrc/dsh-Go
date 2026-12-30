@@ -12235,6 +12235,7 @@
   "viewUiSummaryChecklist": "체크리스트: {value}",
   "viewUiSummaryApp": "[미니 앱] {value}",
   "visitCalendarTitle": "함께한 날들",
+  "visitCountSwitch": "방문 일수",
   "visitStreakLabel": "연속 방문",
   "visitDaysUnit": "{count, plural, other{일}}",
   "visitThisMonth": "이번 달",

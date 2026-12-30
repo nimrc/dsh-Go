@@ -44365,6 +44365,9 @@ class L10nRu extends L10n {
   String get visitCalendarTitle => 'Дни визитов';
 
   @override
+  String get visitCountSwitch => 'Счётчик дней';
+
+  @override
   String get visitStreakLabel => 'Подряд';
 
   @override
