@@ -107,7 +107,7 @@ The round button at the bottom of the chat list opens **All features** for DSH W
 
 ## Organize the chat list and Days you came by
 
-- **Days you came by**: tap the active-day header at the top of the drawer to open the **Days you came by** monthly bubble calendar, the past-year conversation heatmap, and live GitHub Star count.
+- **Days you came by**: tap the header at the top of the drawer to open the **Days you came by** monthly bubble calendar, the past-year conversation heatmap, and live GitHub Star count. To show the day count in the header, turn on “Day count” in the Interface settings.
 - Single and batch actions: hold a chat for **Pin**, **Rename**, **Move to folder**, **Share**, **Select**, **Archive** and **Delete permanently**.
   - **Archive**: stops an active turn; tap **Undo** within 4 seconds to restore it untouched (leaving the app archives immediately). Find archived chats in **Search chats** and tap **Restore and open**.
   - **Delete permanently**: removes the chat record and its subagent chats from the host and cannot be undone. Working folders, produced files, branches, shared attachments and cloud shares stay (delete cloud shares separately). Running chats must be stopped first; chats with scheduled tasks are refused; older unsupported hosts report unsupported and never silently fall back to archive. Batch **Delete** stops the rest of the batch if the connection drops mid-way — refresh before retrying.

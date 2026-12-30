@@ -1,5 +1,6 @@
 import 'package:dsh_app/state/github_stars_state.dart';
 import 'package:dsh_app/state/talk_backfill.dart';
+import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/state/visit_days_state.dart';
 import 'package:dsh_app/ui/common/sliding_number.dart';
 import 'package:dsh_app/ui/shell/brand_mark.dart';
@@ -7,6 +8,8 @@ import 'package:dsh_app/ui/shell/drawer_top_line.dart';
 import 'package:dsh_app/ui/shell/talk_heatmap.dart';
 import 'package:dsh_app/ui/shell/visit_calendar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -109,6 +112,8 @@ void main() {
   });
 
   group('the drawer\'s top line', () {
+    setUp(() => FlutterSecureStorage.setMockInitialValues({}));
+
     int topDays(WidgetTester tester) => tester
         .widget<SlidingNumber>(find.descendant(of: find.byType(DrawerTopLine), matching: find.byType(SlidingNumber)))
         .value;
@@ -125,6 +130,7 @@ void main() {
     testWidgets('then the whale and how many days you have come by', (tester) async {
       final semantics = tester.ensureSemantics();
       SharedPreferences.setMockInitialValues({
+        'visit_count': true,
         'visits.days': ['20261201', '20261208', '20261209'],
         'visits.lit': 20261209,
       });
@@ -139,10 +145,30 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('is the wordmark until 来过天数 is on', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'visits.days': ['20261208', '20261209'],
+        'visits.lit': 20261209,
+      });
+      await tester.pumpWidget(_app(const Center(child: DrawerTopLine())));
+      await tester.runAsync(pumpEventQueue);
+      await tester.pumpAndSettle();
+      expect(find.text('DSH'), findsOneWidget);
+      expect(find.byType(SlidingNumber), findsNothing);
+
+      final settings = ProviderScope.containerOf(tester.element(find.byType(DrawerTopLine))).read(settingsProvider.notifier);
+      await tester.runAsync(() => settings.setVisitCount(true));
+      await tester.pumpAndSettle();
+      expect(find.text('DSH'), findsNothing);
+      expect(topDays(tester), 2);
+      expect((await SharedPreferences.getInstance()).getBool('visit_count'), isTrue);
+    });
+
     testWidgets('opens the calendar, with a dot while today is still to light, and counts today once it is', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({
+        'visit_count': true,
         'visits.days': ['20261208'],
       });
       await tester.pumpWidget(_app(const Scaffold(body: Center(child: DrawerTopLine()))));

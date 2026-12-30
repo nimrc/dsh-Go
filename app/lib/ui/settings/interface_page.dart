@@ -117,6 +117,16 @@ class InterfacePage extends ConsumerWidget {
           ],
         ),
         SettingsSection(
+          title: l10n.shellChatList,
+          children: [
+            SettingsSwitchTile(
+              spot: Spots.visitCount,
+              value: settings.visitCount,
+              onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setVisitCount(v)),
+            ),
+          ],
+        ),
+        SettingsSection(
           title: l10n.commonWeb,
           spot: Spots.webApp,
           children: [

@@ -37840,6 +37840,9 @@ class L10nKo extends L10n {
   String get visitCalendarTitle => '함께한 날들';
 
   @override
+  String get visitCountSwitch => '방문 일수';
+
+  @override
   String get visitStreakLabel => '연속 방문';
 
   @override

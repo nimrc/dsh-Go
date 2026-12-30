@@ -40176,6 +40176,9 @@ class L10nEs extends L10n {
   String get visitCalendarTitle => 'Días que viniste';
 
   @override
+  String get visitCountSwitch => 'Contador de días';
+
+  @override
   String get visitStreakLabel => 'Seguidos';
 
   @override

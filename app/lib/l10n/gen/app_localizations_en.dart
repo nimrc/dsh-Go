@@ -39508,6 +39508,9 @@ class L10nEn extends L10n {
   String get visitCalendarTitle => 'Days you came by';
 
   @override
+  String get visitCountSwitch => 'Day count';
+
+  @override
   String get visitStreakLabel => 'In a row';
 
   @override

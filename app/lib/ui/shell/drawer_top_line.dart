@@ -3,7 +3,7 @@
 // Every day the app was opened counts, whether or not the calendar was looked
 // at; today counts once its bubble is lit, so on the very first day, until then,
 // it is the wordmark. Tapped, it opens 来过的日子; a dot after it says today's
-// bubble is still to light.
+// bubble is still to light. With 来过天数 off (设置 › 界面) it stays the wordmark.
 //
 // Only your own count, which never goes down: nothing here is anyone else's.
 
@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/settings_state.dart';
 import '../../state/visit_days_state.dart';
 import '../common/pressable.dart';
 import '../common/sliding_number.dart';
@@ -32,7 +33,8 @@ class DrawerTopLine extends ConsumerWidget {
     final today = dayKey(ref.watch(visitClockProvider)());
     final unlit = visits.loaded && visits.lit != today;
     // The calendar's 「一共」: today counts once its bubble is lit.
-    final days = visits.days.length - (unlit && visits.days.contains(today) ? 1 : 0);
+    final counted = ref.watch(settingsProvider.select((s) => s.visitCount));
+    final days = counted ? visits.days.length - (unlit && visits.days.contains(today) ? 1 : 0) : 0;
     final size = height * 0.95;
     final Widget line;
     if (days == 0) {

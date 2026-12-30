@@ -11383,6 +11383,7 @@
   "viewUiSummaryChecklist": "Lista: {value}",
   "viewUiSummaryApp": "[Miniaplicación] {value}",
   "visitCalendarTitle": "Días que viniste",
+  "visitCountSwitch": "Contador de días",
   "visitStreakLabel": "Seguidos",
   "visitDaysUnit": "{count, plural, one{día} other{días}}",
   "visitThisMonth": "Este mes",

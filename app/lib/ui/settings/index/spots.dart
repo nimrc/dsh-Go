@@ -1015,6 +1015,12 @@ abstract final class Spots {
     title: (l) => l.hubChatSuggestions,
     keywords: (l) => l.searchKwChatSuggestions,
   );
+  static final visitCount = SettingSpot(
+    'visit-count',
+    page: SettingsPageId.interface,
+    title: (l) => l.visitCountSwitch,
+    keywords: (l) => '${l.shellChatList} ${l.visitCalendarTitle}',
+  );
   static final feelHaptics = SettingSpot(
     'feel-haptics',
     page: SettingsPageId.interface,
@@ -1425,6 +1431,7 @@ final _rows = <SettingSpot>[
   Spots.uiMode,
   Spots.hardwareEnterSends,
   Spots.chatSuggestions,
+  Spots.visitCount,
   Spots.feelHaptics,
   Spots.feelStreamHaptics,
   Spots.feelSounds,
